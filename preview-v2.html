@@ -83,6 +83,7 @@
         .work-row:hover { background: rgba(255,255,255,0.03); }
         .work-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
         .work-num { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1;
+            min-width: 6rem; padding-right: 0.75rem; white-space: nowrap; overflow: visible;
             background: linear-gradient(180deg, rgba(79,165,216,0.9), rgba(8,85,177,0.4)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .logo-chip { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
         .chip-amazon { background: #00022b; border: 1px solid rgba(255,255,255,0.15); }
@@ -96,8 +97,6 @@
         .write-row:hover { background: rgba(255,255,255,0.03); }
         .write-row:hover .write-title { color: var(--primary-light); }
         .write-title { transition: color .3s ease; }
-        .arrow-btn { transition: transform .3s ease; }
-        .write-row:hover .arrow-btn { transform: translate(4px, -4px); }
 
         /* Reveal */
         .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
@@ -147,28 +146,17 @@
     <!-- Hero -->
     <header id="hero" class="min-h-screen flex items-center pt-24 pb-16">
         <div class="container mx-auto px-6">
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7">
-                    <p class="eyebrow mb-5">Product Leader · San Francisco</p>
-                    <h1 class="hero-title text-white mb-6">Builder at heart,<br><span class="gradient-text">strategist</span> by training.</h1>
-                    <p class="text-lg text-blue-100/80 max-w-xl mb-8 leading-relaxed">
-                        I turn customer problems into simple product solutions that work — moving fast and shipping value.
-                    </p>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="pill">Mobile AI</span>
-                        <span class="pill">Strategic Ops</span>
-                        <span class="pill">0→1 Products</span>
-                    </div>
-                </div>
-                <div class="lg:col-span-5">
-                    <div class="glass-strong rounded-3xl p-7">
-                        <p class="eyebrow mb-3">Currently</p>
-                        <h3 class="text-2xl font-bold text-white mb-2">Product Leader @ Amazon</h3>
-                        <p class="text-blue-100/75 leading-relaxed">Driving Alexa+ mobile app AI adoption — reimagining the phone as a proactive assistant.</p>
-                        <div class="mt-6 pt-6 border-t border-white/10 flex items-center gap-4 text-sm text-blue-100/70">
-                            <a href="https://www.linkedin.com/in/mark-maples-5b9bb813/" target="_blank" class="inline-flex items-center hover:text-white transition-colors"><i class="fab fa-linkedin mr-2"></i> LinkedIn</a>
-                        </div>
-                    </div>
+            <div class="max-w-4xl">
+                <p class="eyebrow mb-5">Product Leader · San Francisco</p>
+                <h1 class="hero-title text-white mb-6">Builder at heart,<br><span class="gradient-text">strategist</span> by training.</h1>
+                <p class="text-xl text-blue-100/80 max-w-2xl mb-8 leading-relaxed">
+                    I turn complex customer problems into simple products that ship fast and deliver real value.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="pill">Mobile AI</span>
+                    <span class="pill">Strategic Ops</span>
+                    <span class="pill">0→1 Products</span>
+                    <a href="https://www.linkedin.com/in/mark-maples-5b9bb813/" target="_blank" class="pill inline-flex items-center hover:text-white hover:border-white/40 transition-colors"><i class="fab fa-linkedin mr-2"></i> LinkedIn</a>
                 </div>
             </div>
         </div>
@@ -205,7 +193,7 @@
                 <!-- Amazon -->
                 <div class="work-row reveal py-8">
                     <div class="flex flex-col md:flex-row md:items-center gap-6">
-                        <div class="work-num w-20 flex-shrink-0">01</div>
+                        <div class="work-num flex-shrink-0">01</div>
                         <div class="logo-chip chip-amazon"><img src="https://res.cloudinary.com/dimqqmfx6/image/upload/v1741666625/u0311041703_amazon5_wpzp44.png" alt="Amazon"></div>
                         <div class="flex-1">
                             <h3 class="text-2xl font-bold text-white mb-2">Amazon</h3>
@@ -218,7 +206,7 @@
                 <!-- Uber -->
                 <div class="work-row reveal py-8">
                     <div class="flex flex-col md:flex-row md:items-center gap-6">
-                        <div class="work-num w-20 flex-shrink-0">02</div>
+                        <div class="work-num flex-shrink-0">02</div>
                         <div class="logo-chip chip-dark"><img src="https://res.cloudinary.com/dimqqmfx6/image/upload/v1741398623/u0308014708_uberlogo_v5gocx.png" alt="Uber"></div>
                         <div class="flex-1">
                             <h3 class="text-2xl font-bold text-white mb-2">Uber</h3>
@@ -231,7 +219,7 @@
                 <!-- Deloitte -->
                 <div class="work-row reveal py-8">
                     <div class="flex flex-col md:flex-row md:items-center gap-6">
-                        <div class="work-num w-20 flex-shrink-0">03</div>
+                        <div class="work-num flex-shrink-0">03</div>
                         <div class="logo-chip chip-dark"><img src="https://res.cloudinary.com/dimqqmfx6/image/upload/v1741398623/u0308014630_deloitte2_lhje0s.png" alt="Deloitte"></div>
                         <div class="flex-1">
                             <h3 class="text-2xl font-bold text-white mb-2">Deloitte</h3>
@@ -258,32 +246,29 @@
             <div>
                 <!-- Piketty -->
                 <a href="posts/piketty-capital-review-2026-04-04.html" class="write-row reveal block py-7 group">
-                    <div class="flex items-start justify-between gap-6">
+                    <div class="flex items-start gap-6">
                         <div class="max-w-3xl">
                             <h3 class="write-title text-2xl font-bold text-white mb-2">My (Way Too Late) Thoughts on Piketty's Capital in the 21st Century</h3>
                             <p class="text-blue-100/65 leading-relaxed">Ten years after it dominated the economics zeitgeist, I finally read Piketty. Thoughts on r &gt; g, Marx's graves, EU debt aversion, and why the book left me mildly hopeless.</p>
                         </div>
-                        <span class="arrow-btn glass w-11 h-11 rounded-full flex items-center justify-center text-white flex-shrink-0"><i class="fas fa-arrow-right"></i></span>
                     </div>
                 </a>
                 <!-- Taiwan -->
                 <a href="https://www.linkedin.com/pulse/rediscovering-taiwan-hidden-gem-mark-maples-mffbc/?trackingId=fAkWDWFP5FjIwkSdRghCJw%3D%3D" target="_blank" rel="noopener noreferrer" class="write-row reveal block py-7 group">
-                    <div class="flex items-start justify-between gap-6">
+                    <div class="flex items-start gap-6">
                         <div class="max-w-3xl">
                             <h3 class="write-title text-2xl font-bold text-white mb-2">Remembering Taiwan's Natural Beauty</h3>
                             <p class="text-blue-100/65 leading-relaxed">A NYT piece on Taiwan's natural beauty brought back great memories from my year there — the nature, kindness, and quiet magic that make Taiwan unforgettable.</p>
                         </div>
-                        <span class="arrow-btn glass w-11 h-11 rounded-full flex items-center justify-center text-white flex-shrink-0"><i class="fas fa-arrow-right"></i></span>
                     </div>
                 </a>
                 <!-- Zero to Page -->
                 <a href="posts/custom-site-2025-04-05.html" class="write-row reveal block py-7 group">
-                    <div class="flex items-start justify-between gap-6">
+                    <div class="flex items-start gap-6">
                         <div class="max-w-3xl">
                             <h3 class="write-title text-2xl font-bold text-white mb-2">From Zero to Prompt to Page</h3>
                             <p class="text-blue-100/65 leading-relaxed">This website is full custom code made from genAI. I have zero website coding experience or background. Excited to keep building with AI and learning to create new things.</p>
                         </div>
-                        <span class="arrow-btn glass w-11 h-11 rounded-full flex items-center justify-center text-white flex-shrink-0"><i class="fas fa-arrow-right"></i></span>
                     </div>
                 </a>
             </div>
