@@ -67,7 +67,11 @@
 
         /* Hero */
         .eyebrow { letter-spacing: 0.35em; text-transform: uppercase; font-size: 0.75rem; color: var(--primary-light); font-weight: 600; }
+        .hero-name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 600; color: #fff; letter-spacing: -0.01em; }
         .hero-title { font-size: clamp(3rem, 9vw, 7rem); font-weight: 700; line-height: 0.95; }
+        /* Nav brand reveals on scroll past hero */
+        #nav-brand { opacity: 0; transform: translateY(-6px); transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
+        #nav-brand.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
         .gradient-text {
             background: linear-gradient(120deg, #4fa5d8, #daeaf7 60%, #4fa5d8);
             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -125,7 +129,7 @@
     <!-- Nav -->
     <nav class="fixed w-full nav-glass z-50">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#hero" class="text-xl font-bold font-display text-white">Mark Maples</a>
+            <a href="#hero" id="nav-brand" class="text-xl font-bold font-display text-white">Mark Maples</a>
             <div class="hidden md:flex space-x-8 font-medium text-sm">
                 <a href="#about" class="nav-link transition-colors">About</a>
                 <a href="#work-history" class="nav-link transition-colors">Work History</a>
@@ -147,7 +151,8 @@
     <header id="hero" class="min-h-screen flex items-center pt-24 pb-16">
         <div class="container mx-auto px-6">
             <div class="max-w-4xl">
-                <p class="eyebrow mb-5">Product Leader · San Francisco</p>
+                <p class="eyebrow mb-4">Product Leader · San Francisco</p>
+                <p class="hero-name mb-4">Mark Maples</p>
                 <h1 class="hero-title text-white mb-6">Builder at heart,<br><span class="gradient-text">strategist</span> by training.</h1>
                 <p class="text-xl text-blue-100/80 max-w-2xl mb-8 leading-relaxed">
                     I turn complex customer problems into simple products that ship fast and deliver real value.
@@ -307,6 +312,14 @@
             menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
                 menu.classList.add('hidden'); icon.classList.add('fa-bars'); icon.classList.remove('fa-times');
             }));
+
+            // Reveal nav brand once the hero scrolls out of view
+            const navBrand = document.getElementById('nav-brand');
+            const hero = document.getElementById('hero');
+            const brandObs = new IntersectionObserver((entries) => {
+                entries.forEach(e => navBrand.classList.toggle('show', !e.isIntersecting));
+            }, { rootMargin: '-70px 0px 0px 0px', threshold: 0 });
+            brandObs.observe(hero);
 
             const obs = new IntersectionObserver((entries) => {
                 entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
