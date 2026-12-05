@@ -1,9 +1,9 @@
 /* Serve the display font from the site and show a fallback while it loads. */
 @font-face {
-    font-family: 'Fraunces';
-    src: url('fonts/fraunces-latin.woff2') format('woff2');
+    font-family: 'Source Sans 3';
+    src: url('fonts/source-sans-3-semibold.woff2') format('woff2');
     font-style: normal;
-    font-weight: 500;
+    font-weight: 600;
     font-display: swap;
 }
 
@@ -11,9 +11,9 @@ body {
     font-family: system-ui, sans-serif;
 }
 
-/* Use the same Fraunces cut for the portfolio and article headings. */
+/* Share a single semibold font file across the portfolio and article headings. */
 body h1, body h2, body h3 {
-    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
-    font-weight: 500;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+    font-weight: 600;
     text-wrap: balance;
 }
