@@ -1,0 +1,19 @@
+/* Serve the display font from the site and show a fallback while it loads. */
+@font-face {
+    font-family: 'Fraunces';
+    src: url('fonts/fraunces-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+}
+
+/* Use the same Fraunces cut for the portfolio and article headings. */
+body h1, body h2, body h3 {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    text-wrap: balance;
+}

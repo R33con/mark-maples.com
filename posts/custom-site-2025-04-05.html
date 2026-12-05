@@ -17,6 +17,7 @@
     <link rel="icon" href="https://cdn.simulationtheory.ai/gasset/?asset=img&prompt=modern%20minimalist%20M%20letter%20logo%20dark%20blue%20white&w=64&h=64&style=professional"> <!-- Using CDN Favicon -->
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../typography.css" rel="stylesheet">
     <link href="/chat/cdn/animate.min.css" rel="stylesheet"> <!-- Assuming relative path from root -->
     <script src="/chat/cdn/papaparse.min.js"></script> <!-- Assuming relative path from root -->
     <link href="/chat/cdn/all.min.css" rel="stylesheet"> <!-- Assuming relative path from root -->
@@ -83,15 +84,13 @@
             padding-bottom: 60px;
         }
         .post-content-area h1 {
-             font-size: 2.5rem; /* 40px */
-             font-weight: bold;
+             font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
              margin-bottom: 1.5rem;
              color: var(--primary-color);
              line-height: 1.2;
          }
          .post-content-area h2 {
              font-size: 1.75rem; /* 28px */
-             font-weight: bold;
              margin-top: 2rem;
              margin-bottom: 1rem;
              color: var(--primary-dark);
@@ -174,9 +173,7 @@
                 <a href="../index.html#work-history" class="hover:text-primary transition-colors">Work History</a>
                 <a href="../index.html#writing" class="hover:text-primary transition-colors">Writing</a>
             </div>
-            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
-                <i class="fas fa-bars text-2xl"></i>
-            </button>
+            <button id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden min-h-11 -my-2 px-2 text-sm font-semibold">Menu</button>
         </div>
         <!-- Mobile Menu (Copied from index.html, links updated) -->
         <div id="mobile-menu" class="hidden md:hidden bg-white w-full">
@@ -288,12 +285,10 @@
             // Mobile menu toggle (same logic as index.html)
             const mobileMenuButton = document.getElementById('mobile-menu-button');
             const mobileMenu = document.getElementById('mobile-menu');
-            const mobileMenuIcon = mobileMenuButton.querySelector('i');
 
             mobileMenuButton.addEventListener('click', function() {
                 const isHidden = mobileMenu.classList.toggle('hidden');
-                mobileMenuIcon.classList.toggle('fa-bars', isHidden);
-                mobileMenuIcon.classList.toggle('fa-times', !isHidden);
+                mobileMenuButton.setAttribute('aria-expanded', String(!isHidden));
             });
 
             // Close mobile menu when clicking a link (on post page)
@@ -302,8 +297,7 @@
             mobileLinks.forEach(link => {
                 link.addEventListener('click', function() {
                     mobileMenu.classList.add('hidden');
-                    mobileMenuIcon.classList.remove('fa-times');
-                    mobileMenuIcon.classList.add('fa-bars');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
                 });
             });
         });

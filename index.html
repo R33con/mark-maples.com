@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" href="https://cdn.simulationtheory.ai/gasset/?asset=img&prompt=minimalist%20product%20manager%20icon&w=32&h=32&style=professional">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="typography.css" rel="stylesheet">
     <link href="/chat/cdn/all.min.css" rel="stylesheet">
     <script src="/chat/cdn/all.min.js" crossorigin></script>
     <style>
@@ -19,15 +19,12 @@
             --primary-color: #00022b; --primary-dark: #010e54; --primary-light: #4fa5d8;
             --accent-color: #0855b1; --bg-light: #daeaf7;
         }
-        * { -webkit-font-smoothing: antialiased; }
         body {
-            font-family: 'Inter', system-ui, sans-serif;
             background-color: #00022b;
             color: #e8eefc;
             position: relative;
             overflow-x: hidden;
         }
-        h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
 
         /* Gradient mesh background */
         .mesh-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -68,27 +65,28 @@
         .section-dots a:hover, .section-dots a.active { background: var(--primary-light); transform: scale(1.4); box-shadow: 0 0 12px rgba(79,165,216,0.7); }
 
         /* Hero */
-        .eyebrow { letter-spacing: 0.35em; text-transform: uppercase; font-size: 0.75rem; color: var(--primary-light); font-weight: 600; }
-        .hero-name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 600; color: #fff; letter-spacing: -0.01em; }
-        .hero-title { font-size: clamp(3rem, 9vw, 7rem); font-weight: 700; line-height: 0.95; }
+        .eyebrow { font-size: 0.875rem; color: var(--primary-light); font-weight: 600; }
+        .hero-name { font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 600; color: #fff; }
+        .hero-title {
+            /* Keep the headline at a comfortable reading width on large screens. */
+            max-width: 19ch;
+            font-size: clamp(2.25rem, 1.25rem + 5vw, 5.25rem);
+            line-height: 1.08;
+        }
         /* Nav brand reveals on scroll past hero */
         #nav-brand { opacity: 0; transform: translateY(-6px); transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
         #nav-brand.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-        .gradient-text {
-            background: linear-gradient(120deg, #4fa5d8, #daeaf7 60%, #4fa5d8);
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .pill { border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.8rem; color: #c5d3f2; }
+        .focus-areas { border-top: 1px solid rgba(255,255,255,0.16); font-size: 0.9375rem; color: #c5d3f2; }
 
         /* Section heading */
-        .section-index { font-family: 'Space Grotesk', sans-serif; color: var(--primary-light); font-weight: 600; letter-spacing: 0.2em; font-size: 0.8rem; }
-        .section-title { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; color: #fff; }
+        .section-index { color: var(--primary-light); font-weight: 600; letter-spacing: 0.06em; font-size: 0.8rem; }
+        .section-title { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.15; color: #fff; }
 
         /* Work timeline */
         .work-row { border-top: 1px solid rgba(255,255,255,0.1); transition: background .35s ease, padding .35s ease; }
         .work-row:hover { background: rgba(255,255,255,0.03); }
         .work-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .work-num { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1;
+        .work-num { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1;
             min-width: 6rem; padding-right: 0.75rem; white-space: nowrap; overflow: visible;
             background: linear-gradient(180deg, rgba(79,165,216,0.9), rgba(8,85,177,0.4)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .logo-chip { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
@@ -131,13 +129,14 @@
     <!-- Nav -->
     <nav class="fixed w-full nav-glass z-50">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#hero" id="nav-brand" class="text-xl font-bold font-display text-white">Mark Maples</a>
+            <a href="#hero" id="nav-brand" class="text-xl font-semibold text-white">Mark Maples</a>
             <div class="hidden md:flex space-x-8 font-medium text-sm">
                 <a href="#about" class="nav-link transition-colors">About</a>
                 <a href="#work-history" class="nav-link transition-colors">Work History</a>
                 <a href="#writing" class="nav-link transition-colors">Writing</a>
             </div>
-            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none"><i class="fas fa-bars text-xl"></i></button>
+            <!-- A text label stays visible even when the icon font is unavailable. -->
+            <button id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden min-h-11 -my-2 px-2 text-sm font-semibold text-white">Menu</button>
         </div>
         <div id="mobile-menu" class="hidden md:hidden nav-glass w-full border-t border-white/10">
             <div class="container mx-auto px-6 py-3 flex flex-col space-y-4 text-sm">
@@ -155,16 +154,15 @@
             <div class="max-w-4xl">
                 <p class="eyebrow mb-4">Product Leader · San Francisco</p>
                 <p class="hero-name mb-4">Mark Maples</p>
-                <h1 class="hero-title text-white mb-6">Builder at heart,<br><span class="gradient-text">strategist</span> by training.</h1>
+                <h1 class="hero-title text-white mb-6">Builder at heart,<br>strategist by training.</h1>
                 <p class="text-xl text-blue-100/80 max-w-2xl mb-8 leading-relaxed">
                     I turn complex customer problems into simple products that ship fast and deliver real value.
                 </p>
-                <div class="flex flex-wrap items-center gap-3">
-                    <span class="pill">Mobile AI</span>
-                    <span class="pill">Strategic Ops</span>
-                    <span class="pill">0→1 Products</span>
-                    <a href="https://www.linkedin.com/in/mark-maples-5b9bb813/" target="_blank" class="pill inline-flex items-center hover:text-white hover:border-white/40 transition-colors"><i class="fab fa-linkedin mr-2"></i> LinkedIn</a>
-                </div>
+                <ul aria-label="Product focus" role="list" class="focus-areas flex flex-col md:flex-row md:flex-wrap gap-x-6 gap-y-2 pt-4 max-w-2xl">
+                    <li>AI product &amp; evaluation</li>
+                    <li>Growth &amp; experimentation</li>
+                    <li>Customer insights &amp; product operations</li>
+                </ul>
             </div>
         </div>
     </header>
@@ -203,7 +201,7 @@
                         <div class="work-num flex-shrink-0">01</div>
                         <div class="logo-chip chip-amazon"><img src="https://res.cloudinary.com/dimqqmfx6/image/upload/v1741666625/u0311041703_amazon5_wpzp44.png" alt="Amazon"></div>
                         <div class="flex-1">
-                            <h3 class="text-2xl font-bold text-white mb-2">Amazon</h3>
+                            <h3 class="text-2xl text-white mb-2">Amazon</h3>
                             <p class="text-blue-100/70 leading-relaxed max-w-3xl">
                                 At the forefront of mobile AI, driving growth and adoption for the Alexa+ app — reimagining how AI turns your phone into a proactive assistant. Previously owned Amazon's 'Your Orders' page, simplifying the post-purchase journey for millions.
                             </p>
@@ -216,7 +214,7 @@
                         <div class="work-num flex-shrink-0">02</div>
                         <div class="logo-chip chip-dark"><img src="https://res.cloudinary.com/dimqqmfx6/image/upload/v1741398623/u0308014708_uberlogo_v5gocx.png" alt="Uber"></div>
                         <div class="flex-1">
-                            <h3 class="text-2xl font-bold text-white mb-2">Uber</h3>
+                            <h3 class="text-2xl text-white mb-2">Uber</h3>
                             <p class="text-blue-100/70 leading-relaxed max-w-3xl">
                                 Led customer insights and support strategy for Uber's innovation businesses (U4B, Freight, JUMP); influenced product roadmaps with data-driven CX insights and launched global support programs for Uber's largest enterprise clients.
                             </p>
@@ -229,7 +227,7 @@
                         <div class="work-num flex-shrink-0">03</div>
                         <div class="logo-chip chip-dark"><img src="https://res.cloudinary.com/dimqqmfx6/image/upload/v1741398623/u0308014630_deloitte2_lhje0s.png" alt="Deloitte"></div>
                         <div class="flex-1">
-                            <h3 class="text-2xl font-bold text-white mb-2">Deloitte</h3>
+                            <h3 class="text-2xl text-white mb-2">Deloitte</h3>
                             <p class="text-blue-100/70 leading-relaxed max-w-3xl">
                                 Drove strategy and process transformation for large health insurers and public programs; launched agile frameworks, streamlined compliance, and enabled tech investments impacting 750K+ members.
                             </p>
@@ -255,7 +253,7 @@
                 <a href="posts/piketty-capital-review-2026-04-04.html" class="write-row reveal block py-7 group">
                     <div class="flex items-start gap-6">
                         <div class="max-w-3xl">
-                            <h3 class="write-title text-2xl font-bold text-white mb-2">My (Way Too Late) Thoughts on Piketty's Capital in the 21st Century</h3>
+                            <h3 class="write-title text-2xl text-white mb-2">My (Way Too Late) Thoughts on Piketty's Capital in the 21st Century</h3>
                             <p class="text-blue-100/65 leading-relaxed">Ten years after it dominated the economics zeitgeist, I finally read Piketty. Thoughts on r &gt; g, Marx's graves, EU debt aversion, and why the book left me mildly hopeless.</p>
                         </div>
                     </div>
@@ -264,7 +262,7 @@
                 <a href="https://www.linkedin.com/pulse/rediscovering-taiwan-hidden-gem-mark-maples-mffbc/?trackingId=fAkWDWFP5FjIwkSdRghCJw%3D%3D" target="_blank" rel="noopener noreferrer" class="write-row reveal block py-7 group">
                     <div class="flex items-start gap-6">
                         <div class="max-w-3xl">
-                            <h3 class="write-title text-2xl font-bold text-white mb-2">Remembering Taiwan's Natural Beauty</h3>
+                            <h3 class="write-title text-2xl text-white mb-2">Remembering Taiwan's Natural Beauty</h3>
                             <p class="text-blue-100/65 leading-relaxed">A NYT piece on Taiwan's natural beauty brought back great memories from my year there — the nature, kindness, and quiet magic that make Taiwan unforgettable.</p>
                         </div>
                     </div>
@@ -273,7 +271,7 @@
                 <a href="posts/custom-site-2025-04-05.html" class="write-row reveal block py-7 group">
                     <div class="flex items-start gap-6">
                         <div class="max-w-3xl">
-                            <h3 class="write-title text-2xl font-bold text-white mb-2">From Zero to Prompt to Page</h3>
+                            <h3 class="write-title text-2xl text-white mb-2">From Zero to Prompt to Page</h3>
                             <p class="text-blue-100/65 leading-relaxed">This website is full custom code made from genAI. I have zero website coding experience or background. Excited to keep building with AI and learning to create new things.</p>
                         </div>
                     </div>
@@ -286,7 +284,7 @@
     <footer class="py-12 border-t border-white/10 mt-12">
         <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="text-center md:text-left">
-                <a href="#hero" class="text-lg font-bold font-display text-white">Mark Maples</a>
+                <a href="#hero" class="text-lg font-semibold text-white">Mark Maples</a>
                 <p class="text-blue-100/50 text-sm mt-1">© <span id="current-year"></span> Mark Maples. All rights reserved.</p>
             </div>
             <div class="flex items-center gap-6 text-sm text-blue-100/70">
@@ -305,14 +303,13 @@
 
             const btn = document.getElementById('mobile-menu-button');
             const menu = document.getElementById('mobile-menu');
-            const icon = btn.querySelector('i');
             btn.addEventListener('click', () => {
                 const hidden = menu.classList.toggle('hidden');
-                icon.classList.toggle('fa-bars', hidden);
-                icon.classList.toggle('fa-times', !hidden);
+                btn.setAttribute('aria-expanded', String(!hidden));
             });
             menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
-                menu.classList.add('hidden'); icon.classList.add('fa-bars'); icon.classList.remove('fa-times');
+                menu.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
             }));
 
             // Reveal nav brand once the hero scrolls out of view
